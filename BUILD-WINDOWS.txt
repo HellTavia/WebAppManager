@@ -1,0 +1,52 @@
+WEBAPP MANAGER 0.3.0 — COMPILATION WINDOWS 11 SANS ANDROID STUDIO
+================================================================
+
+METHODE SIMPLE
+--------------
+1. Extrais le ZIP dans un dossier local (ex. Documents\WebAppManager).
+2. Double-clique setup-windows.bat.
+   - Installe un JDK 17 Eclipse Temurin.
+   - Telecharge les Android SDK Command-line Tools officiels.
+   - Verifie leur SHA-256 avant installation.
+   - Demande l'acceptation des licences Android.
+   - Installe platform-tools, Android SDK Platform 36 et Build Tools 36.
+   - Aucun Android Studio et aucun Git ne sont necessaires.
+3. Une fois l'installation terminee, double-clique build.bat.
+4. L'APK debug sera genere ici :
+   app\build\outputs\apk\debug\app-debug.apk
+
+Le telechargement initial est volumineux (plusieurs centaines de Mo).
+Une connexion Internet est necessaire pour les outils, Gradle et les dependances Gradle.
+Le script setup-windows.ps1 telecharge le JDK depuis Eclipse Adoptium et les outils Android depuis Google.
+Il ne telecharge aucun outil depuis un site tiers non officiel.
+
+METHODE MANUELLE
+----------------
+Tu peux aussi installer toi-meme :
+- JDK 17 ;
+- Android SDK Command-line Tools pour Windows ;
+- Android SDK Platform 36 ;
+- Android Build Tools 36.0.0 ;
+- Android Platform Tools.
+
+Puis definir JAVA_HOME et ANDROID_SDK_ROOT et lancer build.bat.
+
+INSTALLATION SUR LE PIXEL
+-------------------------
+1. Active les Options pour les developpeurs et le Debogage USB.
+2. Branche le Pixel au PC et autorise ce PC sur le telephone.
+3. Dans le dossier du projet, execute :
+
+   "%LOCALAPPDATA%\WebAppManagerBuild\android-sdk\platform-tools\adb.exe" install -r "app\build\outputs\apk\debug\app-debug.apk"
+
+Ou lance install-apk.bat pour automatiser l'installation ADB. Tu peux aussi copier app-debug.apk sur le telephone et ouvrir le fichier pour l'installer.
+Android peut demander d'autoriser l'installation depuis cette source.
+
+DEPANNAGE
+---------
+- Si Gradle echoue au premier lancement, relance build.bat : les dependances peuvent etre en cours de telechargement.
+- Si une licence Android est refusee, relance setup-windows.bat et accepte les licences.
+- Si le Pixel n'apparait pas dans ADB, change le cable USB ou le mode USB, puis accepte la demande d'autorisation sur le telephone.
+- Pour un diagnostic, conserve le texte complet affiche par build.bat.
+
+Android Studio n'est pas requis. La compilation n'a pas encore ete executee dans l'environnement de generation ; l'APK doit etre valide par une compilation Windows reelle.
